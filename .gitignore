@@ -1,0 +1,17 @@
+# This repo is PUBLIC. Never commit personal data.
+
+# Saved Facebook pages used to write the page-reading code (they hold account data)
+*.htm
+*.html.bak
+*_files/
+samples/
+
+# The original handoff note (has family details)
+Marketplace Tracker Handoff.md
+
+# Editor / OS clutter
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+__pycache__/
