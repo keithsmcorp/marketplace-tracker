@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help - Marketplace Tracker</title>
+  <meta name="theme-color" content="#1f5f8b">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    body { display: block; }
+    .help { max-width: 640px; margin: 0 auto; padding: 16px; background: #fff; min-height: calc(100vh - 56px); }
+    .help h1 { font-size: 22px; margin: 4px 0 12px; }
+    .help h2 { font-size: 16px; margin: 20px 0 6px; color: var(--gray); text-transform: uppercase; letter-spacing: .03em; }
+    .help ol { padding-left: 22px; }
+    .help ol li { margin: 10px 0; line-height: 1.45; }
+    .help p { line-height: 1.45; }
+    .menu { list-style: none; padding: 0; margin: 0; }
+    .menu li a { display: block; padding: 12px 10px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 16px; }
+    .menu li a:hover { background: var(--blue-light); }
+    .page { display: none; }
+    .page:target { display: block; }
+    /* With a page open, hide the menu. */
+    .help:has(.page:target) #menu { display: none; }
+    .tip { background: var(--blue-light); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+    .warn { background: #fff4d6; border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+    .ui { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 6px;
+          background: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .ui.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .pin { width: 20px; height: 20px; vertical-align: -4px; border-radius: 4px; }
+    .back { display: inline-block; margin-top: 18px; }
+    .share-mock { display: flex; gap: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; margin: 6px 0; width: fit-content; }
+    .share-mock div { display: flex; flex-direction: column; align-items: center; font-size: 12px; gap: 4px; color: #3b4148; }
+    .share-mock .dot { width: 40px; height: 40px; border-radius: 50%; background: #e9ecef; }
+    .share-mock img { width: 40px; height: 40px; border-radius: 50%; }
+    code { background: #f1f3f5; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a class="btn" href="./">&larr; Back to app</a><div class="brand">Help</div></header>
+  <main class="help">
+
+    <!-- ================= MENU ================= -->
+    <div id="menu">
+      <h1>Help</h1>
+      <h2>First-time setup</h2>
+      <ul class="menu">
+        <li><a href="#signin">1. Sign in</a></li>
+        <li><a href="#home">2. Set your Home</a></li>
+        <li><a href="#extension">3. Install the Chrome extension (computer)</a></li>
+        <li><a href="#phone">4. Add the app to your phone</a></li>
+      </ul>
+      <h2>How do I…</h2>
+      <ul class="menu">
+        <li><a href="#save-computer">…save a listing on my computer?</a></li>
+        <li><a href="#save-phone">…save a listing on my phone?</a></li>
+        <li><a href="#trip">…find listings on a trip?</a></li>
+        <li><a href="#sync">…update sold listings and prices?</a></li>
+        <li><a href="#change-home">…change my Home?</a></li>
+        <li><a href="#edit">…edit or delete a listing?</a></li>
+        <li><a href="#trouble">Something stopped working</a></li>
+      </ul>
+      <p class="small muted" style="margin-top:20px">No map key or credit card is needed. Maps come from OpenStreetMap, which is free.</p>
+    </div>
+
+    <!-- ================= SETUP ================= -->
+    <section class="page" id="signin">
+      <h1>1. Sign in</h1>
+      <ol>
+        <li>Open Marketplace Tracker and tap <span class="ui blue">Sign in with Google</span>.</li>
+        <li>Pick your Google account.</li>
+        <li>Google asks to let the app "see, edit, create and delete only the specific Google Drive files you use with this app".
+            Tap <b>Continue</b>. This lets it make its <b>own</b> sheet. It can't see anything else in your Drive.</li>
+        <li>That's it. A sheet called <b>Marketplace Tracker</b> now sits in your Google Drive. Your listings are saved there.</li>
+      </ol>
+      <p class="tip">About once an hour Google asks the app to check in again. If you see <span class="ui">Reconnect</span> or
+        <span class="ui blue">Continue as…</span>, tap it. No password needed.</p>
+      <p class="small muted">If Google shows "Google hasn't verified this app", tap <b>Continue</b>. It's safe: the app was made for you.</p>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <section class="page" id="home">
+      <h1>2. Set your Home</h1>
+      <p>Home is where trips start from. Only you can see it.</p>
+      <ol>
+        <li>Tap <span class="ui">⚙</span> (Settings) at the top.</li>
+        <li>In <b>Home</b>, type your town (or your address).</li>
+        <li>Pick it from the list that drops down.</li>
+        <li>Tap <span class="ui blue">Save</span>. A 🏠 shows on the map.</li>
+      </ol>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <section class="page" id="extension">
+      <h1>3. Install the Chrome extension (computer)</h1>
+      <p>This adds a <img class="pin" src="icons/icon-192.png" alt=""> button to Chrome that saves the listing you're looking at.</p>
+      <ol>
+        <li>Download <a href="https://github.com/keithsmcorp/marketplace-tracker/archive/refs/heads/main.zip">this ZIP file</a>.
+            Right-click it, choose <b>Extract All</b>, and put the folder in <b>Documents</b> (somewhere you won't delete it).
+            The folder is called <b>marketplace-tracker-main</b>.</li>
+        <li>In Chrome, type <code>chrome://extensions</code> in the address bar and press Enter.</li>
+        <li>Turn on <b>Developer mode</b> (switch at the top right).</li>
+        <li>Click <span class="ui">Load unpacked</span>. Open <b>marketplace-tracker-main</b> (if there's another one inside, open that too),
+            click the <b>extension</b> folder once, then click <b>Select Folder</b>.</li>
+        <li>Click the puzzle piece 🧩 at the top right of Chrome, then the pin 📌 next to <b>Save to Tracker</b>,
+            so the <img class="pin" src="icons/icon-192.png" alt=""> button is always showing.</li>
+      </ol>
+      <p class="tip">Open Marketplace Tracker in a Chrome tab and sign in once. The button sends listings to it.</p>
+      <p class="small muted">Chrome may sometimes warn about "developer mode extensions". That's normal for this one; keep it.</p>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <section class="page" id="phone">
+      <h1>4. Add the app to your phone</h1>
+      <p>This puts Tracker on your home screen <b>and</b> in the Share menu inside the Facebook app.</p>
+      <ol>
+        <li>On your Android phone, open <b>Chrome</b> and go to Marketplace Tracker. (Text yourself the link.)</li>
+        <li>Sign in (see <a href="#signin">Sign in</a>).</li>
+        <li>Tap Chrome's <b>⋮</b> menu (top right), then <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li>
+        <li>Open <b>Tracker</b> from your home screen once.</li>
+      </ol>
+      <p class="tip">You can also tap <span class="ui">⚙</span> then <span class="ui">Install this app on this device</span> if you see it.</p>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <!-- ================= TASKS ================= -->
+    <section class="page" id="save-computer">
+      <h1>Save a listing on my computer</h1>
+      <ol>
+        <li>Open the listing on Facebook Marketplace in Chrome.</li>
+        <li>Click the <img class="pin" src="icons/icon-192.png" alt=""> <b>Save to Tracker</b> button at the top right of Chrome.</li>
+        <li>It saves right away and shows <b>✓ Saved</b>.</li>
+        <li>Optional: tap <span class="ui">Personal</span> or <span class="ui">Resale</span>, add a note, then <span class="ui blue">Update tag and note</span>.</li>
+      </ol>
+      <p class="tip">Also tap Facebook's own <b>Save</b> on the listing. That lets you <a href="#sync">update sold listings and prices</a> later.</p>
+      <p class="small muted">If some boxes come up empty, Facebook changed its page. Fill them in and click Save. See <a href="#trouble">Something stopped working</a>.</p>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <section class="page" id="save-phone">
+      <h1>Save a listing on my phone</h1>
+      <ol>
+        <li>In the Facebook app, open the listing and tap <b>Share</b>.</li>
+        <li>Pick <b>Tracker</b>. (The first time, you may need to tap <b>More</b> to find it.)
+          <div class="share-mock"><div><span class="dot"></span>Messages</div><div><img src="icons/icon-192.png" alt="">Tracker</div><div><span class="dot"></span>More</div></div>
+        </li>
+        <li>Type the <b>town</b> shown on the listing and pick it from the list.</li>
+        <li>Optional: check the title and price, choose a tag, add a note.</li>
+        <li>Tap <span class="ui blue">Save</span>.</li>
+      </ol>
+      <p class="tip">Also tap Facebook's own <b>Save</b> on the listing, so sold listings and price drops can be <a href="#sync">updated</a> later.</p>
+      <p class="small muted">Tracker isn't in the Share menu? Do <a href="#phone">Add the app to your phone</a> first.</p>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <section class="page" id="trip">
+      <h1>Find listings on a trip</h1>
+      <ol>
+        <li>Pick <span class="ui">To a place</span> (listings near where you're going) or
+            <span class="ui">Along the way</span> (listings near the whole drive from Home).</li>
+        <li>Type where you're going and pick it from the list.</li>
+        <li>Choose <span class="ui">Miles</span> or <span class="ui">Minutes</span>.</li>
+        <li>Tap <span class="ui">5</span> <span class="ui">10</span> <span class="ui">15</span> <span class="ui">30</span>, or type your own number in <b>Other</b>.</li>
+        <li>The map and list show what's close enough. With <b>Along the way</b>, the list is in driving order.</li>
+      </ol>
+      <p class="tip"><b>Minutes</b> means extra driving: how much longer the trip takes if you stop there.
+        <b>Miles</b> is a straight line, from the place or from the road.</p>
+      <p class="warn">"Probably gone, check before driving" means nobody has checked the listing in a while. Open it on Facebook first.</p>
+      <p class="small muted">Starting somewhere other than Home? With <b>Along the way</b>, type the start in <b>From</b>.</p>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <section class="page" id="sync">
+      <h1>Update sold listings and prices</h1>
+      <p>Tracker never checks Facebook on its own. It updates when <b>you</b> open your Saved list.</p>
+      <ol>
+        <li>On Facebook, tap <b>Save</b> on listings you track (you only do this once per listing).</li>
+        <li>On your computer, in Chrome, open Facebook <b>Marketplace</b>, then <b>Your account</b> or <b>You</b>, then <b>Saved</b>.</li>
+        <li>Scroll to the bottom so everything loads.</li>
+        <li>Click the <img class="pin" src="icons/icon-192.png" alt=""> <b>Save to Tracker</b> button.</li>
+        <li>It shows what changed: listings marked sold, price drops, and which ones are still for sale.</li>
+      </ol>
+      <p class="tip">Price drops show as a green "Dropped $50 since you saved it" badge on the listing.</p>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <section class="page" id="change-home">
+      <h1>Change my Home</h1>
+      <ol>
+        <li>Tap <span class="ui">⚙</span> (Settings).</li>
+        <li>Clear the <b>Home</b> box and type your new town or address.</li>
+        <li>Pick it from the list, then tap <span class="ui blue">Save</span>.</li>
+      </ol>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <section class="page" id="edit">
+      <h1>Edit or delete a listing</h1>
+      <ol>
+        <li>Find the listing in the list (on a phone, tap <span class="ui">List</span> first).</li>
+        <li>Tap <span class="ui">Edit</span>.</li>
+        <li>Change the tag, notes, price, town or <b>Status</b>:
+          <b>Active</b>, <b>Sold / Unavailable</b>, or <b>Archived</b> (hidden, but kept).</li>
+        <li>Tap <span class="ui blue">Save</span>. To remove it for good, tap <span class="ui" style="color:var(--red)">Delete</span>.</li>
+      </ol>
+      <p class="tip">Not sure? Choose <b>Archived</b> instead of Delete. You can see archived listings again with the status filter.</p>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+    <section class="page" id="trouble">
+      <h1>Something stopped working</h1>
+      <p><b>Save to Tracker shows empty boxes or "Couldn't read everything".</b> Facebook probably changed its page layout. Type what's missing and click Save; it still works.</p>
+      <p><b>To add a listing completely by hand:</b></p>
+      <ol>
+        <li>Tap <span class="ui blue">+ Add</span> at the top of the app.</li>
+        <li>Paste the Facebook link (copy it from the address bar or from Facebook's Share &gt; Copy link).</li>
+        <li>Type the title and price, then the town, and pick it from the list.</li>
+        <li>Tap <span class="ui blue">Save</span>.</li>
+      </ol>
+      <p><b>"Reconnect" or "Continue as…" shows up.</b> Tap it. Google sign-ins time out about every hour.</p>
+      <p><b>Trip search says the route service is busy.</b> It's a free service. Wait a minute and try again, or use Miles.</p>
+      <p><b>The button says it can't reach the Tracker tab.</b> Reload the Marketplace Tracker tab, then try again.</p>
+      <p class="tip">If it keeps happening, tell the person who set this up for you, and say which listing it was.
+        Saving the Facebook page (Ctrl+S) and sending it to them helps them fix it quickly.</p>
+      <a class="back" href="#menu">&larr; All help</a>
+    </section>
+
+  </main>
+</body>
+</html>

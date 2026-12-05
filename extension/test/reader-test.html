@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page reader test - Marketplace Tracker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 20px auto; padding: 0 12px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    td, th { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; font-size: 14px; word-break: break-all; }
+    .ok { color: #2e7d4f; font-weight: bold; }
+    .bad { color: #b3261e; font-weight: bold; }
+    input[type=text] { width: 100%; padding: 6px; font-size: 14px; box-sizing: border-box; }
+    label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Page reader test</h1>
+  <p>Checks the rules in <code>extension/selectors.js</code> against a saved Facebook page.
+     In Chrome, open a Marketplace listing, press <b>Ctrl+S</b>, and save it as "Webpage, Complete".
+     Then pick that file below.</p>
+
+  <label>Saved page (.htm or .html)</label>
+  <input type="file" id="file" accept=".htm,.html">
+
+  <label>The page's address (paste from the address bar). For your Saved items page, clear this box.</label>
+  <input type="text" id="url" value="https://www.facebook.com/marketplace/item/1234567890/">
+
+  <div id="out"></div>
+
+  <script src="../selectors.js"></script>
+  <script src="../reader.js"></script>
+  <script src="../saved-reader.js"></script>
+  <script>
+    // Read a saved page without running any of its scripts (DOMParser never runs them).
+    function check(html, name) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      // A Saved items page? Show what Sync would read.
+      const url = document.getElementById("url").value;
+      if (!/marketplace\/item\//.test(url)) {
+        const items = readSavedPage(doc);
+        const rows = items.map((i) => `<tr><td>${i.status}</td><td>${i.price ?? "MISSING"}</td><td>${i.oldPrice ?? ""}</td><td>${(i.title || "MISSING").replace(/</g, "&lt;")}</td><td>${(i.town || "MISSING").replace(/</g, "&lt;")}</td><td>${i.id}</td></tr>`).join("");
+        document.getElementById("out").innerHTML = `<h2>Saved items page: ${items.length} listings found</h2>` +
+          (items.length ? `<table><tr><th>Status</th><th>Price</th><th>Was</th><th>Title</th><th>Town</th><th>ID</th></tr>${rows}</table>`
+                        : `<p class="bad">No saved listings found. Check FB_SAVED_RULES in selectors.js.</p>`);
+        window.lastResult = items;
+        return;
+      }
+      const r = readListingPage(doc, document.getElementById("url").value);
+      const rows = ["title", "priceText", "price", "locationText", "photo", "link", "id"].map((k) => {
+        const found = r[k] !== "" && r[k] !== null;
+        return `<tr><td>${k}</td><td class="${found ? "ok" : "bad"}">${found ? "found" : "MISSING"}</td><td>${String(r[k] ?? "").replace(/</g, "&lt;")}</td></tr>`;
+      }).join("");
+      document.getElementById("out").innerHTML =
+        `<h2>${name.replace(/</g, "&lt;")}</h2><table><tr><th>Field</th><th>Result</th><th>Value</th></tr>${rows}</table>` +
+        `<p>Missing: <b>${r.missing.length ? r.missing.join(", ") : "nothing"}</b>` +
+        `<br><span style="color:#666">(Photo is always missing for saved copies, because the saved page points to local files.)</span></p>`;
+      window.lastResult = r;
+    }
+
+    document.getElementById("file").addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      if (f) check(await f.text(), f.name);
+    });
+
+    // For automated checks: reader-test.html?file=/path/on/this/server.htm
+    const qp = new URLSearchParams(location.search).get("file");
+    if (qp) fetch(qp).then((r) => r.text()).then((html) => check(html, qp));
+  </script>
+</body>
+</html>

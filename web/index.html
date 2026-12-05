@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marketplace Tracker</title>
+  <meta name="theme-color" content="#1f5f8b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Marketplace Tracker</div>
+    <div class="top-actions hidden" id="topActions">
+      <button class="btn primary" id="addBtn" title="Add a listing by hand">+ Add</button>
+      <button class="btn icon" id="settingsBtn" title="Settings">⚙</button>
+      <a class="btn icon" id="helpBtn" href="help.html" title="Help">?</a>
+      <span class="user" id="userName"></span>
+    </div>
+  </header>
+
+  <div class="banner hidden" id="banner"></div>
+
+  <!-- Sign-in screen -->
+  <section class="signin hidden" id="signinScreen">
+    <h1>Marketplace Tracker</h1>
+    <p>Keep track of Marketplace listings and see which ones are on the way when you drive somewhere.</p>
+    <button class="btn primary big" id="signinBtn">Sign in with Google</button>
+    <p class="small muted">Your listings are saved in a Google Sheet in <b>your own</b> Google Drive.
+      The app can only see the sheet it made for you, nothing else in your Drive.</p>
+    <p class="small"><a href="help.html#signin">Help with signing in</a></p>
+  </section>
+
+  <!-- Main screen -->
+  <main class="hidden" id="mainScreen">
+    <section class="panel trip">
+      <div class="trip-row">
+        <div class="seg" id="tripMode">
+          <button data-v="place" title="Listings near one place">To a place</button>
+          <button data-v="route" title="Listings along the drive there">Along the way</button>
+        </div>
+        <a class="help-q" href="help.html#trip" title="How trip search works">?</a>
+      </div>
+      <div class="trip-row hidden" id="fromRow">
+        <label for="tripFrom" class="trip-label">From</label>
+        <input type="text" id="tripFrom" class="trip-input" placeholder="Home">
+      </div>
+      <div class="trip-row">
+        <label for="tripPlace" class="trip-label" id="toLabel">Near</label>
+        <input type="text" id="tripPlace" class="trip-input" placeholder="Where are you going? Town or address">
+        <button class="btn" id="tripClear" title="Clear trip search">Clear</button>
+      </div>
+      <div class="trip-row wrap">
+        <div class="seg" id="unitSeg">
+          <button data-v="miles" title="Distance in miles">Miles</button>
+          <button data-v="minutes" title="Minutes of driving">Minutes</button>
+        </div>
+        <div class="presets" id="milePresets"></div>
+        <input type="number" id="customMiles" min="1" max="500" step="1" placeholder="Other">
+      </div>
+      <div class="trip-summary hidden" id="tripSummary"></div>
+    </section>
+
+    <section class="panel filters">
+      <div class="seg" id="tagFilter">
+        <button data-v="all" class="on">All</button>
+        <button data-v="Resale">Resale</button>
+        <button data-v="Personal">Personal</button>
+      </div>
+      <select id="statusFilter" title="Which listings to show">
+        <option value="active">Active (incl. probably gone)</option>
+        <option value="Sold / Unavailable">Sold / Unavailable</option>
+        <option value="Archived">Archived</option>
+        <option value="all">All</option>
+      </select>
+      <a class="help-q" href="help.html#sync" title="How sold listings and prices get updated">?</a>
+      <span class="muted small" id="countText"></span>
+    </section>
+
+    <div class="view-tabs" id="viewTabs">
+      <button data-v="map" class="on">Map</button>
+      <button data-v="list">List</button>
+    </div>
+
+    <div class="content" id="content">
+      <div id="map"></div>
+      <div id="list"></div>
+    </div>
+  </main>
+
+  <!-- Add / edit listing -->
+  <dialog id="listingDialog">
+    <form method="dialog" id="listingForm">
+      <h2><span id="listingDialogTitle">Add a listing</span> <a class="help-q" href="help.html#edit" title="Help with editing">?</a></h2>
+      <label>Facebook link
+        <input type="url" name="link" placeholder="https://www.facebook.com/marketplace/item/...">
+      </label>
+      <label>Title
+        <input type="text" name="title" required placeholder="What is it?">
+      </label>
+      <div class="two">
+        <label>Price ($)
+          <input type="text" name="price" inputmode="decimal" placeholder="e.g. 150">
+        </label>
+        <label>Tag
+          <select name="tag">
+            <option>Resale</option>
+            <option>Personal</option>
+          </select>
+        </label>
+      </div>
+      <label>Town or area
+        <input type="text" name="locationText" required placeholder="Start typing, then pick from the list">
+      </label>
+      <p class="small muted" id="locationNote"></p>
+      <label>Notes
+        <textarea name="notes" rows="2" placeholder="Optional"></textarea>
+      </label>
+      <div class="edit-only">
+        <label>Status
+          <select name="status">
+            <option>Active</option>
+            <option>Sold / Unavailable</option>
+            <option>Archived</option>
+          </select>
+        </label>
+      </div>
+      <details>
+        <summary>More</summary>
+        <label>Photo link
+          <input type="url" name="photo" placeholder="Optional">
+        </label>
+        <label class="edit-only">Price when saved ($)
+          <input type="text" name="priceSaved" inputmode="decimal">
+        </label>
+      </details>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger edit-only" id="deleteBtn">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="listingCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="listingSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="settingsDialog">
+    <form method="dialog" id="settingsForm">
+      <h2>Settings</h2>
+      <label>Home (start point for trips) <a class="help-q" href="help.html#home">?</a>
+        <input type="text" name="home" placeholder="Your town or address">
+      </label>
+      <p class="small muted">Used as the starting point for route searches and to center the map. Only you can see it.</p>
+      <label>Show "Probably gone" after this many days without a check
+        <input type="number" name="staleDays" min="1" max="365">
+      </label>
+      <p class="small" id="sheetLinkRow"></p>
+      <div class="hidden" id="installRow">
+        <button type="button" class="btn" id="installBtn">Install this app on this device</button> <a class="help-q" href="help.html#phone" title="Help with the phone app">?</a>
+        <p class="small muted">On a phone, this also puts Marketplace Tracker in the Share menu.</p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="signOutBtn">Sign out</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="settingsCancel">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="geo.js"></script>
+  <script src="app.js"></script>
+  <script src="trip.js"></script>
+  <script src="intake.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
