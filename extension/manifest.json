@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Save to Tracker",
+  "version": "1.0.0",
+  "description": "Save the Facebook Marketplace listing you're looking at to Marketplace Tracker.",
+  "action": {
+    "default_title": "Save to Tracker",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+  },
+  "icons": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://keithsmcorp.github.io/marketplace-tracker/*", "http://localhost:8740/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://keithsmcorp.github.io/marketplace-tracker/*", "http://localhost:8740/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

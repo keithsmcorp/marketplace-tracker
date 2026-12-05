@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>Save to Tracker</header>
+
+  <div id="message" class="message">Reading this page…</div>
+
+  <!-- Shown after a successful save -->
+  <div id="saved" class="hidden">
+    <div class="saved-title"><span class="tick">✓</span> <span id="savedText"></span></div>
+    <div class="muted" id="savedSub"></div>
+  </div>
+
+  <!-- The listing details: filled in from the page, editable -->
+  <form id="form" class="hidden">
+    <div id="detailFields">
+      <label>Title <input type="text" id="title" required></label>
+      <div class="row">
+        <label>Price ($) <input type="text" id="price" inputmode="decimal"></label>
+        <label>Town or area <input type="text" id="town" placeholder="e.g. Byron Center, MI" required></label>
+      </div>
+    </div>
+    <div class="seg" id="tagSeg">
+      <button type="button" data-v="Resale">Resale</button>
+      <button type="button" data-v="Personal">Personal</button>
+    </div>
+    <label>Note (optional) <textarea id="note" rows="2"></textarea></label>
+    <button type="submit" class="btn primary" id="saveBtn">Save</button>
+  </form>
+
+  <footer><a href="#" id="openApp">Open Marketplace Tracker</a></footer>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
